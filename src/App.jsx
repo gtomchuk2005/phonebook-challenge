@@ -1,24 +1,25 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import marvelImg from "./assets/marvel.png";
 
 const FALLBACK_CONTACTS = [
     {
         id: 1,
-        name: "Ada Lovelace",
+        name: "Tony Stark",
         phone: "(555) 010-0101",
-        email: "ada@example.com",
+        email: "tony@starkindustries.com",
     },
     {
         id: 2,
-        name: "Alan Turing",
+        name: "Steve Rogers",
         phone: "(555) 010-0102",
-        email: "alan@example.com",
+        email: "steve@avengers.com",
     },
     {
         id: 3,
-        name: "Grace Hopper",
+        name: "Natasha Romanoff",
         phone: "(555) 010-0103",
-        email: "grace@example.com",
+        email: "natasha@shield.gov",
     },
 ];
 
@@ -40,8 +41,13 @@ const App = () => {
     return (
         <main className="page" data-testid="page-root">
             <header className="page__header">
-                <h1 className="page__title">Phonebook Challenge</h1>
-                <p className="page__subtitle">Build a simple contact directory</p>
+                <div className="page__header-content">
+                    <img src={marvelImg} alt="Phone icon" className="page__phone-img" />
+                    <div>
+                        <h1 className="page__title">Phonebook Challenge</h1>
+                        <p className="page__subtitle">Build a simple contact directory</p>
+                    </div>
+                </div>
             </header>
 
             <section className="search" aria-labelledby="search-heading">
@@ -68,6 +74,67 @@ const App = () => {
 
             <section className="contacts" aria-labelledby="contacts-heading">
                 <h2 id="contacts-heading">Contacts</h2>
+
+                <div className="contacts__list">
+                    <div className="contacts__row">
+                        <div className="contact" data-testid="contact-1">
+                            <h3 className="contact__name">Tony Stark</h3>
+                            <p className="contact__phone">(555) 010-0101</p>
+                            <p className="contact__email">tony@starkindustries.com</p>
+                        </div>
+                        <div className="contact" data-testid="contact-2">
+                            <h3 className="contact__name">Steve Rogers</h3>
+                            <p className="contact__phone">(555) 010-0102</p>
+                            <p className="contact__email">steve@avengers.com</p>
+                        </div>
+                        <div className="contact" data-testid="contact-3">
+                            <h3 className="contact__name">Natasha Romanoff</h3>
+                            <p className="contact__phone">(555) 010-0103</p>
+                            <p className="contact__email">natasha@shield.gov</p>
+                        </div>
+                    </div>
+                    <div className="contacts__row">
+                        <div className="contact" data-testid="contact-4">
+                            <h3 className="contact__name">Bruce Banner</h3>
+                            <p className="contact__phone">(555) 010-0104</p>
+                            <p className="contact__email">bruce@gamma.lab</p>
+                        </div>
+                        <div className="contact" data-testid="contact-5">
+                            <h3 className="contact__name">Thor Odinson</h3>
+                            <p className="contact__phone">(555) 010-0105</p>
+                            <p className="contact__email">thor@asgard.net</p>
+                        </div>
+                        <div className="contact" data-testid="contact-6">
+                            <h3 className="contact__name">Peter Parker</h3>
+                            <p className="contact__phone">(555) 010-0106</p>
+                            <p className="contact__email">peter@dailybugle.com</p>
+                        </div>
+                    </div>
+                    <div className="contacts__row">
+                        <div className="contact" data-testid="contact-7">
+                            <h3 className="contact__name">Wanda Maximoff</h3>
+                            <p className="contact__phone">(555) 010-0107</p>
+                            <p className="contact__email">wanda@sokovia.org</p>
+                        </div>
+                        <div className="contact" data-testid="contact-8">
+                            <h3 className="contact__name">T'Challa</h3>
+                            <p className="contact__phone">(555) 010-0108</p>
+                            <p className="contact__email">tchalla@wakanda.gov</p>
+                        </div>
+                        <div className="contact" data-testid="contact-9">
+                            <h3 className="contact__name">Stephen Strange</h3>
+                            <p className="contact__phone">(555) 010-0109</p>
+                            <p className="contact__email">strange@sanctum.com</p>
+                        </div>
+                    </div>
+                    <div className="contacts__row">
+                        <div className="contact" data-testid="contact-10">
+                            <h3 className="contact__name">Scott Lang</h3>
+                            <p className="contact__phone">(555) 010-0110</p>
+                            <p className="contact__email">scott@pymtech.com</p>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <section className="form" aria-labelledby="form-heading">
@@ -79,6 +146,7 @@ const App = () => {
                             id="name"
                             name="name"
                             value={form.name}
+                            placeholder="Enter name"
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
                             required
                             minLength={2}
@@ -104,6 +172,7 @@ const App = () => {
                             id="email"
                             name="email"
                             type="email"
+                            placeholder="name@example.com"
                             value={form.email}
                             onChange={(e) =>
                                 setForm({ ...form, email: e.target.value })
