@@ -3,23 +3,55 @@ import "./App.css";
 import marvelImg from "./assets/marvel.png";
 
 const FALLBACK_CONTACTS = [
-    {
-        id: 1,
+    { 
         name: "Tony Stark",
         phone: "(555) 010-0101",
-        email: "tony@starkindustries.com",
+        email: "tony@starkindustries.com"
     },
-    {
-        id: 2,
+    { 
         name: "Steve Rogers",
         phone: "(555) 010-0102",
-        email: "steve@avengers.com",
+        email: "steve@avengers.com"
     },
-    {
-        id: 3,
+    { 
         name: "Natasha Romanoff",
         phone: "(555) 010-0103",
-        email: "natasha@shield.gov",
+        email: "natasha@shield.gov"
+    },
+    { 
+        name: "Bruce Banner",
+        phone: "(555) 010-0104",
+        email: "bruce@gamma.lab"
+    },
+    { 
+        name: "Thor Odinson",
+        phone: "(555) 010-0105",
+        email: "thor@asgard.net"
+    },
+    { 
+        name: "Peter Parker",
+        phone: "(555) 010-0106",
+        email: "peter@dailybugle.com"
+    },
+    {
+        name: "Wanda Maximoff",
+        phone: "(555) 010-0107",
+        email: "wanda@sokovia.org"
+    },
+    { 
+        name: "T'Challa",
+        phone: "(555) 010-0108",
+        email: "tchalla@wakanda.gov"
+    },
+    { 
+        name: "Stephen Strange",
+        phone: "(555) 010-0109",
+        email: "strange@sanctum.com"
+    },
+    { 
+        name: "Scott Lang",
+        phone: "(555) 010-0110",
+        email: "scott@pymtech.com"
     },
 ];
 
@@ -76,64 +108,23 @@ const App = () => {
                 <h2 id="contacts-heading">Contacts</h2>
 
                 <div className="contacts__list">
-                    <div className="contacts__row">
-                        <div className="contact" data-testid="contact-1">
-                            <h3 className="contact__name">Tony Stark</h3>
-                            <p className="contact__phone">(555) 010-0101</p>
-                            <p className="contact__email">tony@starkindustries.com</p>
-                        </div>
-                        <div className="contact" data-testid="contact-2">
-                            <h3 className="contact__name">Steve Rogers</h3>
-                            <p className="contact__phone">(555) 010-0102</p>
-                            <p className="contact__email">steve@avengers.com</p>
-                        </div>
-                        <div className="contact" data-testid="contact-3">
-                            <h3 className="contact__name">Natasha Romanoff</h3>
-                            <p className="contact__phone">(555) 010-0103</p>
-                            <p className="contact__email">natasha@shield.gov</p>
-                        </div>
-                    </div>
-                    <div className="contacts__row">
-                        <div className="contact" data-testid="contact-4">
-                            <h3 className="contact__name">Bruce Banner</h3>
-                            <p className="contact__phone">(555) 010-0104</p>
-                            <p className="contact__email">bruce@gamma.lab</p>
-                        </div>
-                        <div className="contact" data-testid="contact-5">
-                            <h3 className="contact__name">Thor Odinson</h3>
-                            <p className="contact__phone">(555) 010-0105</p>
-                            <p className="contact__email">thor@asgard.net</p>
-                        </div>
-                        <div className="contact" data-testid="contact-6">
-                            <h3 className="contact__name">Peter Parker</h3>
-                            <p className="contact__phone">(555) 010-0106</p>
-                            <p className="contact__email">peter@dailybugle.com</p>
-                        </div>
-                    </div>
-                    <div className="contacts__row">
-                        <div className="contact" data-testid="contact-7">
-                            <h3 className="contact__name">Wanda Maximoff</h3>
-                            <p className="contact__phone">(555) 010-0107</p>
-                            <p className="contact__email">wanda@sokovia.org</p>
-                        </div>
-                        <div className="contact" data-testid="contact-8">
-                            <h3 className="contact__name">T'Challa</h3>
-                            <p className="contact__phone">(555) 010-0108</p>
-                            <p className="contact__email">tchalla@wakanda.gov</p>
-                        </div>
-                        <div className="contact" data-testid="contact-9">
-                            <h3 className="contact__name">Stephen Strange</h3>
-                            <p className="contact__phone">(555) 010-0109</p>
-                            <p className="contact__email">strange@sanctum.com</p>
-                        </div>
-                    </div>
-                    <div className="contacts__row">
-                        <div className="contact" data-testid="contact-10">
-                            <h3 className="contact__name">Scott Lang</h3>
-                            <p className="contact__phone">(555) 010-0110</p>
-                            <p className="contact__email">scott@pymtech.com</p>
-                        </div>
-                    </div>
+                    {(() => {
+                        const rows = [];
+                        for (let i = 0; i < contacts.length; i += 3) {
+                            rows.push(contacts.slice(i, i + 3));
+                        }
+                        return rows.map((row, idx) => (
+                            <div className="contacts__row" key={`row-${idx}`}>
+                                {row.map((c) => (
+                                    <div className="contact">
+                                        <h3 className="contact__name">{c.name}</h3>
+                                        <p className="contact__phone">{c.phone}</p>
+                                        <p className="contact__email">{c.email}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        ));
+                    })()}
                 </div>
             </section>
 
