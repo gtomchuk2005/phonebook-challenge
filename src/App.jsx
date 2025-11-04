@@ -57,14 +57,26 @@ const FALLBACK_CONTACTS = [
 
 const App = () => {
     const [contacts, setContacts] = useState(FALLBACK_CONTACTS);
+    const [currentPage, setCurrentPage] = useState(1);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
     useEffect(() => {}, []);
 
     const [query, setQuery] = useState("");
-
     const [form, setForm] = useState({ name: "", phone: "", email: "" });
+
+    const goToNextPage = () => {
+        if (currentPage < contacts.length) {
+            setCurrentPage(prev => prev + 1);
+        }
+    };
+
+    const goToPreviousPage = () => {
+        if (currentPage > 1) {
+            setCurrentPage(prev => prev - 1);
+        }
+    };
     function handleSubmit(e) {
         e.preventDefault();
         // Add contact submission logic here
@@ -108,23 +120,36 @@ const App = () => {
                 <h2 id="contacts-heading">Contacts</h2>
 
                 <div className="contacts__list">
-                    {(() => {
-                        const rows = [];
-                        for (let i = 0; i < contacts.length; i += 3) {
-                            rows.push(contacts.slice(i, i + 3));
-                        }
-                        return rows.map((row, idx) => (
-                            <div className="contacts__row" key={`row-${idx}`}>
-                                {row.map((c) => (
-                                    <div className="contact">
-                                        <h3 className="contact__name">{c.name}</h3>
-                                        <p className="contact__phone">{c.phone}</p>
-                                        <p className="contact__email">{c.email}</p>
-                                    </div>
-                                ))}
+                    <div className="contacts__row">
+                        {contacts[currentPage - 1] && (
+                            <div className="contact" data-testid={`contact-${currentPage}`}>
+                                <h3 className="contact__name">{contacts[currentPage - 1].name}</h3>
+                                <p className="contact__phone">{contacts[currentPage - 1].phone}</p>
+                                <p className="contact__email">{contacts[currentPage - 1].email}</p>
                             </div>
-                        ));
-                    })()}
+                        )}
+                    </div>
+                    <div className="pagination">
+                        <button 
+                            onClick={goToPreviousPage}
+                            disabled={currentPage === 1}
+                            className="btn"
+                            data-testid="prev-button"
+                        >
+                            Previous
+                        </button>
+                        <span className="pagination__info">
+                            Page {currentPage} of {contacts.length}
+                        </span>
+                        <button 
+                            onClick={goToNextPage}
+                            disabled={currentPage === contacts.length}
+                            className="btn"
+                            data-testid="next-button"
+                        >
+                            Next
+                        </button>
+                    </div>
                 </div>
             </section>
 
