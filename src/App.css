@@ -269,3 +269,21 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
+.highlight {
+	background: linear-gradient(90deg, rgba(246,194,79,0.15), rgba(246,194,79,0.15));
+	padding: 0 2px;
+	border-radius: 2px;
+}
+
+.contact--empty {
+	color: var(--muted);
+	padding: 1rem;
+	text-align: center;
+}
+
+.validation-message {
+	color: #ffb3b3; /* soft error color */
+	font-size: 0.85rem;
+	margin-top: 0.25rem;
+}
